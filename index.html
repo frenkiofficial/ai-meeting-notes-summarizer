@@ -1,0 +1,91 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Meeting Notes Summarizer — Turn raw notes into decisions &amp; action items</title>
+  <meta name="description" content="Paste your meeting notes and get a clear summary, key decisions, and action items with owners and due dates — in seconds, right in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>Meeting Notes Summarizer</h1>
+        <p class="tagline">Paste messy meeting notes. Get a clean summary, the decisions that were made, and who owes what by when.</p>
+      </div>
+      <span class="badge">100% client-side · No sign-up · No data leaves your browser</span>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card input-card" aria-label="Meeting notes input">
+      <h2>Your meeting notes</h2>
+      <p class="hint">Paste notes or a transcript. Lines starting with <code>DECISION:</code> and <code>ACTION:</code> are picked up automatically.</p>
+      <textarea id="smNotes" rows="16" placeholder="Paste your meeting notes here…
+
+Example:
+DECISION: We will use homepage mockup 2 as the design direction.
+ACTION: Marco will send the revised homepage design by Dec 10."></textarea>
+      <p class="count" id="smWordCount">0 words · 0 characters</p>
+      <div class="btn-row">
+        <button id="smLoadSample" class="btn secondary" type="button">Load sample notes</button>
+        <button id="smSummarize" class="btn primary" type="button">Summarize</button>
+        <button id="smClear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Summary results">
+      <p class="empty" id="smEmpty">Nothing summarized yet. Load the sample notes and press <strong>Summarize</strong> to see it work.</p>
+
+      <div id="smResults" style="display:none">
+        <div class="card">
+          <div class="card-head">
+            <h2>Summary</h2>
+            <button id="smCopyBtn" class="btn secondary small" type="button">Copy summary</button>
+          </div>
+          <p id="smSummary" class="summary-text"></p>
+          <p class="copy-note" id="smCopyNote"></p>
+        </div>
+
+        <div class="card">
+          <h2>Key decisions</h2>
+          <ul id="smDecisions" class="decisions"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Action items</h2>
+            <select id="smOwnerFilter" aria-label="Filter action items by owner">
+              <option value="all">All owners</option>
+            </select>
+          </div>
+          <div class="progress-track" aria-label="Action items progress">
+            <div class="progress-fill" id="smProgressBar" style="width:0%"></div>
+          </div>
+          <p class="progress-text" id="smProgressText">0 of 0 done · 0%</p>
+          <ul id="smActions" class="actions"></ul>
+        </div>
+
+        <div class="card">
+          <h2>People &amp; topics</h2>
+          <h3>Participants</h3>
+          <div class="chips" id="smParticipants"></div>
+          <h3>Keywords</h3>
+          <div class="chips" id="smKeywords"></div>
+        </div>
+
+        <button id="smExportBtn" class="btn primary wide" type="button">Download summary as .txt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/frenkiofficial">@frenkiofficial</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
